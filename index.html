@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-mood="luxury">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muskan Haldankar — Brand Communications & Visual Storytelling, Florence</title>
+<meta name="description" content="Brand communications strategist, visual storyteller and video producer based in Florence, Italy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="mark" href="#top">Muskan Haldankar</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#decoder">Decoder</a><a href="#journal">Journal</a><a href="#contact" class="nav-cta">Inquire / Hire</a></nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow mono">FLORENCE, ITALY &nbsp;•&nbsp; BRAND COMMUNICATIONS, VISUAL DIRECTION &amp; STRATEGY</p>
+    <h1>Crafting Brand Narratives Where Luxury, Mobility &amp; Culture Meet.</h1>
+    <p class="sub" id="tagline"></p>
+    <div class="vibe" role="radiogroup" aria-label="Pick your vibe">
+      <span class="mono muted">Pick your vibe</span>
+      <div class="pill" id="vibe"></div>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="#work">Explore Case Studies</a>
+      <a class="btn" href="#contact">Inquire / Hire</a>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="track mono">
+    <span>BRAND STRATEGY • FIA MOTORSPORT COMMS • PREMIERE PRO &amp; CAPCUT • VIBE-CODED PROTOTYPES • CONSUMER PSYCHOLOGY • </span>
+    <span>BRAND STRATEGY • FIA MOTORSPORT COMMS • PREMIERE PRO &amp; CAPCUT • VIBE-CODED PROTOTYPES • CONSUMER PSYCHOLOGY • </span>
+  </div></div>
+
+  <section id="work" class="section">
+    <div class="sec-head"><h2>Selected <em>Work</em></h2><p class="mono muted" id="count"></p></div>
+    <div class="filters" id="filters" role="tablist" aria-label="Filter projects"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="decoder" class="section">
+    <div class="sec-head"><h2>Brand Hook &amp; <em>Positioning Decoder</em></h2><p class="mono muted">Pick a scenario, then tap each card</p></div>
+    <div class="filters" id="scenarios" role="tablist" aria-label="Brand scenario"></div>
+    <div class="dec" id="dec"></div>
+  </section>
+
+  <section id="journal" class="section">
+    <div class="sec-head"><h2>On-Location <em>Visual Journal</em></h2><p class="mono muted">Drag the strip · hover to tilt</p></div>
+    <div class="strip" id="strip">
+      <figure class="frame ph" data-path="assets/still-1.jpg"><img src="assets/still-1.jpg" alt="Still, Florence" loading="lazy"><figcaption class="mono">FLORENCE · 01</figcaption></figure>
+      <figure class="frame ph" data-path="assets/still-2.jpg"><img src="assets/still-2.jpg" alt="Still, Trento" loading="lazy"><figcaption class="mono">TRENTO · 02</figcaption></figure>
+      <figure class="frame ph" data-path="assets/still-3.jpg"><img src="assets/still-3.jpg" alt="Still, Lake Como" loading="lazy"><figcaption class="mono">LAKE COMO · 03</figcaption></figure>
+      <figure class="frame ph" data-path="assets/still-4.jpg"><img src="assets/still-4.jpg" alt="Video still, on location" loading="lazy"><figcaption class="mono">ON LOCATION · 04</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="sec-head"><h2>Choose the <em>Right Inbox</em></h2></div>
+    <div class="paths">
+      <article class="path">
+        <p class="mono tag">Path A</p>
+        <h3>Brand Collaborations, Video &amp; Creative Projects</h3>
+        <p class="mail mono">mwithablog7@gmail.com</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:mwithablog7@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20%5BBrand%2FName%5D">Write an email</a>
+          <button class="btn" data-copy="mwithablog7@gmail.com">Copy email</button>
+        </div>
+      </article>
+      <article class="path">
+        <p class="mono tag">Path B</p>
+        <h3>Full-Time Roles, Graduate Schemes &amp; EU Relocation</h3>
+        <p class="mail mono">muskanhaldankar07@gmail.com</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:muskanhaldankar07@gmail.com?subject=Opportunity%20%E2%80%94%20%5BRole%2FCompany%5D">Write an email</a>
+          <button class="btn" data-copy="muskanhaldankar07@gmail.com">Copy email</button>
+          <a class="btn" href="https://linkedin.com/in/muskanhaldankar" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/mwithablog7" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="assets/Muskan_Haldankar_CV.pdf" download>Download CV</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot mono"><span>© <span id="yr"></span> Muskan Haldankar</span><span>Florence, Italy</span></footer>
+
+<dialog id="modal" aria-label="Case study">
+  <button class="close mono" id="close" aria-label="Close case study">Close ✕</button>
+  <div id="modal-body"></div>
+</dialog>
+<div class="cursor mono" id="cursor" aria-hidden="true">OPEN CASE ↗</div>
+<div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+<script src="projects.js"></script>
+</body>
+</html>
