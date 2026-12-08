@@ -1,98 +1,182 @@
 /* ============================================================
    HOW TO EDIT YOUR PORTFOLIO (30 seconds each)
 
-   ADD A PROJECT: copy the TEMPLATE at the bottom of PORTFOLIO_PROJECTS,
-   paste it above, remove the comment marks, give it a unique `id`.
-   REAL PHOTOS: save images in /assets and match the paths in `cover` and
-   `images` (e.g. assets/lamarzocco-cover.jpg). Missing files show a styled
-   placeholder with the path, so nothing breaks.
-   VIDEO: set `video` to a normal YouTube or Vimeo link, or "" for none.
-   (A project with a video shows the cursor label PLAY REEL.)
-   GITHUB: set `github` to your live link to show "View Live Project".
-   METRICS: `metrics: [{ k: "label", v: "verified value" }]`. Real numbers only.
-   DESK: edit the DESK list to change the draggable objects. x/y are percent
-   positions, r is the rotation. Stills use assets/still-1.jpg to still-3.jpg.
-   LAB: edit LAB to change the three X-ray scenarios.
+   1. SWAP MEDIA: every image, video and poster lives in the ASSETS object
+      just below. Replace any URL with a local path such as
+      "assets/cars-01.jpg" or "assets/reel-01.mp4". Nothing else to touch.
+   2. ADD A PROJECT: copy the TEMPLATE at the bottom of PORTFOLIO_PROJECTS,
+      paste it above, remove the comment marks, give it a unique `id`.
+      Set `video` to an .mp4 path, a YouTube link or a Vimeo link.
+   3. GITHUB: set `github` on a project to show "View Live Project".
+   4. MOOD BOARDS: edit MOODS (swatches, art notes). Image URLs stay in ASSETS.
+   5. EXPERIENCE: edit EXP at the bottom of this settings area.
+
+   NOTE: the sample photos are Unsplash stock and the sample videos are
+   public Google test clips. They are placeholders, not your work.
    ============================================================ */
 
+const U = (id, w = 1200) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
+const VID = (f) => `https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/${f}`;
+
+const ASSETS = {
+  /* MOOD BOARD IMAGES (5-6 per board, same order as the notes in MOODS) */
+  boards: {
+    cars:    [U("1503376780353-7e6692767b70"), U("1583121274602-3e2820c69888"), U("1494976388531-d1058494cdd8"), U("1492144534655-ae79c964c9d7"), U("1552519507-da3b142c6e3d"), U("1544636331-e26879cd4d9b")], // SWAP LATER
+    fashion: [U("1469334031218-e382a71b716b"), U("1515886657613-9f3515b0c78f"), U("1509631179647-0177331693ae"), U("1490481651871-ab68de25d43d"), U("1445205170230-053b83016050")],                                   // SWAP LATER
+    luxury:  [U("1511920170033-f8396924c348"), U("1447933601403-0c6688de566e"), U("1524592094714-0f0654e20314"), U("1600585154340-be6161a56a0c"), U("1442512595331-e89e73853f31")],                                   // SWAP LATER
+    tech:    [U("1518770660439-4636190af475"), U("1511707171634-5f897ff02aa9"), U("1550745165-9bc0b252726f"), U("1498050108023-c5249f4df085"), U("1487058792275-0ad4aaf24ca7")]                                    // SWAP LATER
+  },
+  /* PROJECT COVERS */
+  covers: {
+    nothing:  U("1511707171634-5f897ff02aa9"),  // SWAP LATER: assets/nothing-cover.jpg
+    ferrari:  U("1583121274602-3e2820c69888"),  // SWAP LATER: assets/ferrari-cover.jpg
+    eco:      U("1494976388531-d1058494cdd8"),  // SWAP LATER: assets/ecodolomites-cover.jpg
+    marzocco: U("1511920170033-f8396924c348")   // SWAP LATER: assets/marzocco-cover.jpg
+  },
+  /* VIDEO POSTERS (thumbnail shown before play) */
+  posters: {
+    reel1:  U("1550745165-9bc0b252726f"),  // SWAP LATER: assets/reel-01-poster.jpg
+    reel2:  U("1492144534655-ae79c964c9d7"),  // SWAP LATER: assets/reel-02-poster.jpg
+    reel3:  U("1495474472287-4d71bcdd2085"),  // SWAP LATER: assets/reel-03-poster.jpg
+    motion: U("1526374965328-7f61d4dc18c5")   // SWAP LATER: assets/motion-poster.jpg
+  },
+  /* VIDEOS (sample clips: replace with your CapCut exports) */
+  videos: {
+    reel1:  VID("ForBiggerBlazes.mp4"),      // SWAP LATER: assets/reel-01-nothing.mp4
+    reel2:  VID("VolkswagenGTIReview.mp4"),  // SWAP LATER: assets/reel-02-automotive.mp4
+    reel3:  VID("ForBiggerEscapes.mp4"),     // SWAP LATER: assets/reel-03-coffee.mp4
+    motion: VID("ForBiggerJoyrides.mp4")     // SWAP LATER: assets/motion-study.mp4
+  },
+  /* DESK STILLS */
+  stills: [U("1445205170230-053b83016050", 700), U("1600585154340-be6161a56a0c", 700), U("1498050108023-c5249f4df085", 700)], // SWAP LATER: assets/still-1.jpg ...
+  cv: "assets/Muskan-Haldankar-CV.pdf"
+};
+
+/* PROJECTS: strict order. `facts` are scope notes, not performance numbers. */
 const PORTFOLIO_PROJECTS = [
   {
-    id: "la-marzocco", title: "La Marzocco", short: "La Marzocco", place: "Florence", categories: ["Brand Communications"], year: "2025",
-    hook: "Supporting an iconic Italian espresso brand with hospitality storytelling and reporting teams could read at a glance.",
-    cover: "assets/lamarzocco-cover.jpg", images: ["assets/lamarzocco-1.jpg", "assets/lamarzocco-2.jpg"], video: "", github: "",
-    brief: "La Marzocco is an iconic Italian luxury espresso brand. The role sat between brand communications and hospitality: how the brand is presented to guests and how campaign activity is tracked.",
-    approach: "Treat heritage as a living asset. Keep campaign messages and hospitality presentation consistent with the brand's craft-led identity, and make reporting simple enough for a team to keep using.",
-    execution: "Campaign execution, hospitality brand presentation, and Excel reporting systems that improved team visibility.",
-    metrics: [{ k: "Reporting", v: "[Add result]" }, { k: "Campaigns", v: "[Add number]" }],
-    tags: ["Brand Communications", "Hospitality", "Excel Reporting"]
+    id: "nothing-phone-3a", title: "Nothing Phone (3a) Campaign", short: "Nothing Phone (3a)", kind: "Brand Signals", place: "Independent research", categories: ["Tech"], year: "Independent",
+    hook: "How a brand built on transparency and the Glyph interface could say \"technology should feel different\" in a campaign.",
+    cover: ASSETS.covers.nothing, images: [ASSETS.boards.tech[0], ASSETS.boards.tech[2]], video: "", poster: "", github: "",
+    brief: "Brand Signals is my independent, speculative research and creative direction series. This one looks at Nothing Phone (3a). It is analysis only: it is not commissioned by or affiliated with Nothing, and it uses no performance data.",
+    approach: "Read the brand's own signals (transparent hardware, Glyph lights, a plain visual grid, the line \"Technology should feel different\") and test where a campaign could reinforce or stretch them.",
+    execution: "Positioning notes, a visual direction board and campaign concept sketches. No results are claimed.",
+    facts: [{ k: "Type", v: "Speculative" }, { k: "Data used", v: "None" }],
+    tags: ["Brand Positioning", "Campaign Concept", "Tech"]
   },
   {
-    id: "ecodolomitesgt", title: "ECOdolomitesGT", short: "ECOdolomitesGT", place: "Trento · FIA Electric Mobility Rally", categories: ["Luxury & Automotive", "Event Communications"], year: "2026",
-    hook: "One FIA-sanctioned electric rally, many audiences, one clear line of communication.",
-    cover: "assets/ecodolomites-cover.jpg", images: ["assets/ecodolomites-1.jpg", "assets/ecodolomites-2.jpg"], video: "", github: "",
-    brief: "ECOdolomitesGT is an FIA-sanctioned electric vehicle regularity rally. Communications had to serve international competitors, officials and organizers at once.",
-    approach: "Give every stakeholder group the right information in the right tone, and treat sponsor research as part of the communications plan.",
-    execution: "Event communications and competitor relations, multi-stakeholder messaging, sponsor research and live social updates.",
-    metrics: [{ k: "Competitors supported", v: "[Add number]" }, { k: "Social reach", v: "[Add number]" }],
-    tags: ["Event Communications", "Competitor Relations", "Electric Mobility"]
+    id: "ferrari-analysis", title: "Ferrari Analysis", short: "Ferrari Analysis", kind: "Brand Signals", place: "Independent research", categories: ["Cars"], year: "Independent",
+    hook: "A study of how heritage, scarcity and restraint hold up a luxury brand's positioning.",
+    cover: ASSETS.covers.ferrari, images: [ASSETS.boards.cars[1], ASSETS.boards.cars[0]], video: "", poster: "", github: "",
+    brief: "A second Brand Signals study, analytical and independent. It looks at how Ferrari builds desirability through heritage and scarcity. Not affiliated with Ferrari, and no invented data.",
+    approach: "Separate what the brand says from what it withholds, then compare the signals across product, racing heritage and communication tone.",
+    execution: "A written positioning analysis supported by a visual reference board.",
+    facts: [{ k: "Type", v: "Analysis" }, { k: "Data used", v: "None" }],
+    tags: ["Heritage", "Scarcity", "Brand Positioning"]
   },
   {
-    id: "luxury-spec", title: "Luxury Automotive & Lifestyle Spec Campaign", short: "Luxury Spec Campaign", place: "Concept", categories: ["Luxury & Automotive", "Visual Direction"], year: "2026",
-    hook: "Italian automotive heritage, sensory sound design and a psychology hook, in 9:16 and widescreen.",
-    cover: "assets/spec-campaign-cover.jpg", images: ["assets/spec-moodboard.jpg", "assets/spec-storyboard.jpg"], video: "", github: "",
-    brief: "An independent, speculative concept (not a client commission) showing how a luxury automotive brand could tell one story across vertical and widescreen formats.",
-    approach: "Start with the human hook, then layer heritage aesthetics and sensory sound design so the film is felt before it is understood.",
-    execution: "Visual direction, mood board and a commercial concept in 9:16 and widescreen.",
-    metrics: [{ k: "Formats", v: "9:16 + 16:9" }, { k: "Deliverables", v: "Board + concept" }],
-    tags: ["Visual Direction", "Mood Board", "Sound Design"]
+    id: "ecodolomitesgt-2026", title: "ECOdolomitesGT 2026 Case Study", short: "ECOdolomitesGT 2026", kind: "Case study", place: "Primiero San Martino di Castrozza", categories: ["Cars"], year: "2026",
+    hook: "An FIA-sanctioned electric regularity rally, seen from marketing support and competitor relations.",
+    cover: ASSETS.covers.eco, images: [ASSETS.boards.cars[2], ASSETS.boards.cars[5]], video: "", poster: "", github: "",
+    brief: "ECOdolomitesGT 2026 is an FIA-sanctioned regularity rally for electric vehicles, run 16–18 October 2026 in Primiero San Martino di Castrozza with ACI Sport.",
+    approach: "Support the event on two fronts: marketing and events support for Automobile Club Trento, and day-to-day contact with competitors as Competitor Relations Officer. I am not an FIA employee.",
+    execution: "Marketing and events support, competitor communications, and sponsor and partner research for the event.",
+    facts: [{ k: "Dates", v: "16–18 Oct 2026" }, { k: "Role", v: "Intern + Competitor Relations" }],
+    tags: ["Events", "Competitor Relations", "E-Mobility"]
   },
   {
-    id: "mwithablog", title: "mwithablog", short: "mwithablog", place: "Instagram & LinkedIn", categories: ["Brand Communications"], year: "Ongoing",
-    hook: "Personal finance in plain English, shaped by behavioral hooks and audience feedback.",
-    cover: "assets/mwithablog-cover.jpg", images: ["assets/mwithablog-1.jpg", "assets/mwithablog-2.jpg"], video: "", github: "",
-    brief: "A content page that makes personal finance readable for people who find the subject intimidating.",
-    approach: "Lead with behavioral psychology hooks, explain in plain English, and let engagement decide what to repeat.",
-    execution: "Content positioning, weekly essays and engagement-driven iteration.",
-    metrics: [{ k: "Followers", v: "[Add verified]" }, { k: "Engagement", v: "[Add verified]" }],
-    tags: ["Content Positioning", "Behavioral Growth", "Editorial"]
+    id: "la-marzocco-campaign", title: "La Marzocco Campaign", short: "La Marzocco Campaign", kind: "Brand Signals", place: "Independent concept", categories: ["Luxury"], year: "Independent",
+    hook: "Italian craft and lifestyle positioning, told through the objects and rituals around the machine.",
+    cover: ASSETS.covers.marzocco, images: [ASSETS.boards.luxury[0], ASSETS.boards.luxury[1]], video: "", poster: "", github: "",
+    brief: "A speculative Brand Signals concept on Italian craft and lifestyle positioning. It is independent and separate from my internship at La Marzocco. No data is used.",
+    approach: "Treat craft as the message: steam, metal, hands and routine, rather than product specifications.",
+    execution: "Positioning notes, a tactile visual direction board and campaign concept sketches.",
+    facts: [{ k: "Type", v: "Speculative" }, { k: "Data used", v: "None" }],
+    tags: ["Craft", "Lifestyle Positioning", "Hospitality"]
   },
   {
-    id: "production-reel", title: "Video Shooting, Editing & Interactive GitHub Builds", short: "Video & GitHub Builds", place: "Production reel & web prototypes", categories: ["Video & Visuals", "Tech & GitHub Builds"], year: "2025–2026",
-    hook: "From location shoot to finished edit to a working prototype on GitHub.",
-    cover: "assets/production-cover.jpg", images: ["assets/production-1.jpg", "assets/production-2.jpg"],
-    video: "",   // paste a YouTube or Vimeo link
-    github: "",  // e.g. "https://yourname.github.io/project"
-    brief: "A showcase of the full production chain, from capture to delivery, plus the web tools built to present it.",
-    approach: "Own the whole chain so the idea stays intact from first frame to final export.",
-    execution: "Location shooting, Premiere Pro and CapCut editing, Photoshop and Canva visual systems, and interactive web tools hosted on GitHub.",
-    metrics: [{ k: "Reel", v: "[Add link]" }, { k: "Live builds", v: "[Add number]" }],
-    tags: ["Premiere Pro", "CapCut", "Photoshop", "Canva", "GitHub"]
+    id: "reel-01-nothing", title: "Reel 01: Nothing Phone (3a)", short: "Reel 01 Nothing", kind: "Speculative CapCut reel", place: "Tech / Industrial Design", categories: ["Tech"], year: "Independent",
+    hook: "A short speculative edit about industrial design: light, transparency and a clean grid.",
+    cover: ASSETS.posters.reel1, images: [], video: ASSETS.videos.reel1, poster: ASSETS.posters.reel1, github: "",
+    brief: "Speculative reel edited in CapCut. Independent, not affiliated with the brand.",
+    approach: "Let the product's design language set the rhythm of the cuts.",
+    execution: "Sample footage plays here until you swap in your own export (see ASSETS.videos.reel1).",
+    facts: [{ k: "Tool", v: "CapCut" }, { k: "Pillar", v: "Tech" }], tags: ["CapCut", "Industrial Design"]
+  },
+  {
+    id: "reel-02-automotive", title: "Reel 02: Automotive / E-Mobility Event", short: "Reel 02 Automotive", kind: "Speculative CapCut reel", place: "Cars / Rally Pacing", categories: ["Cars"], year: "Independent",
+    hook: "A rally-paced edit: build tension, then release it on the road.",
+    cover: ASSETS.posters.reel2, images: [], video: ASSETS.videos.reel2, poster: ASSETS.posters.reel2, github: "",
+    brief: "Speculative reel for an automotive or e-mobility event, edited in CapCut.",
+    approach: "Pace the cuts like a stage: slow build, fast sections, one clean finish.",
+    execution: "Sample footage plays here until you swap in your own export (see ASSETS.videos.reel2).",
+    facts: [{ k: "Tool", v: "CapCut" }, { k: "Pillar", v: "Cars" }], tags: ["CapCut", "Pacing"]
+  },
+  {
+    id: "reel-03-coffee", title: "Reel 03: Premium Coffee / Lifestyle Brand", short: "Reel 03 Coffee", kind: "Speculative CapCut reel", place: "Luxury / Tactile Foley", categories: ["Luxury"], year: "Independent",
+    hook: "Close-ups and foley: the sound of the ritual does the selling.",
+    cover: ASSETS.posters.reel3, images: [], video: ASSETS.videos.reel3, poster: ASSETS.posters.reel3, github: "",
+    brief: "Speculative reel for a premium coffee or lifestyle brand, edited in CapCut.",
+    approach: "Lead with texture and sound, keep the product in context.",
+    execution: "Sample footage plays here until you swap in your own export (see ASSETS.videos.reel3).",
+    facts: [{ k: "Tool", v: "CapCut" }, { k: "Pillar", v: "Luxury" }], tags: ["CapCut", "Foley", "Sound"]
+  },
+  {
+    id: "motion-showcase", title: "Anonymous Motion Showcase", short: "Motion Showcase", kind: "Motion study", place: "Visual-only study", categories: ["Tech"], year: "Independent",
+    hook: "An unbranded, visual-only motion study from an anonymous AI-assisted channel.",
+    cover: ASSETS.posters.motion, images: [], video: ASSETS.videos.motion, poster: ASSETS.posters.motion, github: "",
+    brief: "A motion study shown on its own merits. The channel's name, URL, logo and analytics are deliberately left out.",
+    approach: "Judge the pacing and composition, not the channel behind it.",
+    execution: "Sample footage plays here until you swap in your own clip (see ASSETS.videos.motion).",
+    facts: [{ k: "Credit", v: "Anonymous" }, { k: "Shown", v: "Visuals only" }], tags: ["Motion", "AI-assisted"]
   }
 
   /* ---------------- TEMPLATE: copy, paste above, remove the comment marks ----------------
   ,{
-    id: "unique-slug", title: "Project Name", short: "Short Name", place: "City or Format",
-    categories: ["Brand Communications"], year: "2026", hook: "One-line strategic hook.",
-    cover: "assets/your-cover.jpg", images: ["assets/your-1.jpg"], video: "", github: "",
-    brief: "Context.", approach: "Strategy.", execution: "What you made and did.",
-    metrics: [{ k: "Metric", v: "Verified value" }], tags: ["Tag"]
+    id: "unique-slug", title: "Project Name", short: "Short Name", kind: "Case study", place: "City or Format",
+    categories: ["Cars"], year: "2026", hook: "One-line hook.",
+    cover: "assets/your-cover.jpg", images: ["assets/your-1.jpg"], video: "", poster: "", github: "",
+    brief: "Context.", approach: "What I did and why.", execution: "What I made.",
+    facts: [{ k: "Label", v: "Value" }], tags: ["Tag"]
   }
   ---------------------------------------------------------------------------------------- */
+];
+
+/* MOOD BOARD STUDIO. swatch = [hex, name]; notes line up with ASSETS.boards */
+const MOODS = [
+  { key: "cars", n: "01", title: "Cars", sub: "Automotive & E-Mobility", sw: [["#0D0E11", "Obsidian"], ["#7A1C1C", "Rosso / Oxblood"], ["#B8BCC2", "Brushed Alloy"], ["#D4AF37", "Champagne Gold"]],
+    notes: ["Shoot grand touring silhouettes low and long, so the line of the car carries the frame.", "Let one red surface be the only saturated colour in a dark scene.", "Keep the horizon tight; switchbacks and tarmac texture do the storytelling.", "Use carbon weave and cockpit detail as texture, never as the hero.", "Hold telemetry and dials in focus with the rest falling away.", "Frame the car small against the Alpine landscape to show the rally scale."] },
+  { key: "fashion", n: "02", title: "Fashion", sub: "Editorial Tailoring & Silhouette", sw: [["#1A1715", "Espresso"], ["#F4F1EA", "Warm Chalk"], ["#8C7A6B", "Taupe"], ["#111111", "Ink"]],
+    notes: ["Let the structured trench coat define the shape of the whole frame.", "Light in monochrome and let shadow cut the silhouette.", "Shoot Milanese street tailoring in motion, mid-stride, not posed.", "Treat architectural accessories as sculpture: one object, plenty of space.", "Keep the palette to chalk, taupe and ink so the cut reads first."] },
+  { key: "luxury", n: "03", title: "Luxury", sub: "Heritage Craft & Tactile Objects", sw: [["#2B1B17", "Roast"], ["#C87D55", "Copper"], ["#EAE3D5", "Travertine"], ["#D4AF37", "Gold"]],
+    notes: ["Show crema and chrome up close; the ritual is the product.", "Put hand-worked materials in raking light so every stitch shows.", "Let brass pick up the warm highlight and stay slightly out of focus.", "Use travertine as a calm, pale ground for darker objects.", "Prefer one object, one surface, one shadow per frame."] },
+  { key: "tech", n: "04", title: "Tech", sub: "Industrial Minimalism & Consumer Hardware", sw: [["#0B0C0E", "Matte Black"], ["#E5E7EB", "Frosted Glass"], ["#FF2A2A", "Signal Red"], ["#9CA3AF", "Titanium"]],
+    notes: ["Show transparent casings with the internals as the pattern.", "Let a single glyph-style light be the focal point in the dark.", "Photograph matte anodized aluminium with soft, wide light.", "Set type on a strict grid and leave empty space around it.", "Keep red as a rare signal colour, never a background."] }
+];
+
+/* EXPERIENCE & EDUCATION */
+const EXP = [
+  { when: "Jul–Oct 2026", role: "Marketing & Events Support Intern, and Competitor Relations Officer", org: "Automobile Club Trento · ECOdolomitesGT 2026" },
+  { when: "May–Aug 2025", role: "Marketing & Hospitality Intern", org: "La Marzocco, Florence" },
+  { when: "Dec 2021–Feb 2022", role: "Digital Marketing Intern", org: "Cadence Academy of Design" },
+  { when: "Jun–Jul 2021", role: "Virtual Event Organising Intern", org: "Ifortis Corporate IT" },
+  { when: "Since Sep 2024", role: "BSc Business Administration (Marketing)", org: "European School of Economics, Florence" }
 ];
 
 /* Draggable desk objects. type: pass | still | stub | sticker */
 const DESK = [
   { type: "pass", x: 5, y: 8, r: -7 },
-  { type: "still", src: "assets/still-1.jpg", cap: "FLORENCE", x: 27, y: 6, r: 5 },
-  { type: "still", src: "assets/still-2.jpg", cap: "TRENTO", x: 43, y: 30, r: -4 },
-  { type: "still", src: "assets/still-3.jpg", cap: "LAKE COMO", x: 63, y: 8, r: 7 },
+  { type: "still", src: ASSETS.stills[0], cap: "SAMPLE 01", x: 27, y: 6, r: 5 },
+  { type: "still", src: ASSETS.stills[1], cap: "SAMPLE 02", x: 43, y: 30, r: -4 },
+  { type: "still", src: ASSETS.stills[2], cap: "SAMPLE 03", x: 63, y: 8, r: 7 },
   { type: "stub", x: 8, y: 62, r: -3 },
-  { type: "sticker", text: "Brand Strategy", c: "rosso", x: 40, y: 72, r: 6 },
-  { type: "sticker", text: "Consumer Psychology", c: "gold", x: 62, y: 58, r: -5 },
-  { type: "sticker", text: "Vibe-Coded", c: "teal", x: 74, y: 80, r: 4 }
+  { type: "sticker", text: "Cars", c: "rosso", x: 40, y: 74, r: 6 },
+  { type: "sticker", text: "Fashion", c: "gold", x: 55, y: 60, r: -5 },
+  { type: "sticker", text: "Luxury", c: "gold", x: 68, y: 78, r: 4 },
+  { type: "sticker", text: "Tech", c: "teal", x: 80, y: 56, r: -7 }
 ];
 
-/* X-ray Hook Lab scenarios (illustrative rewrites, not client copy) */
+/* Hook Lab scenarios (illustrative rewrites, not client copy) */
 const LAB = [
   { tab: "Espresso Heritage", generic: "Premium espresso machines crafted with passion and excellence.", sub: "Buy now for the ultimate coffee experience.", trigger: "PROVENANCE → BELONGING", hook: "Some machines are bought. Others are inherited.", why: "Heritage becomes identity: the buyer joins a lineage instead of shopping a spec sheet." },
   { tab: "Electric Rally", generic: "Join the future of electric mobility at our exciting rally event!", sub: "Register today. Limited spots available.", trigger: "NOVELTY + SOCIAL PROOF", hook: "Silent engines. Loud ambition.", why: "A paradox earns attention; named teams on the entry list do the persuading." },
@@ -108,7 +192,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const root = document.documentElement, body = document.body;
 const fine = matchMedia("(pointer:fine)").matches, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const MAILS = { brand: "mwithablog7@gmail.com", jobs: "muskanhaldankar07@gmail.com" };
-const photo = (src, alt, cls = "") => `<figure class="ph ${cls}" data-path="${esc(src)}"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"></figure>`;
+const photo = (src, alt, cls = "", label = "") => `<figure class="ph ${cls}" data-path="${esc(label || alt)}"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"></figure>`;
 document.addEventListener("error", (e) => { if (e.target.tagName === "IMG") e.target.closest(".ph")?.classList.add("missing"); }, true);
 function embedUrl(u) {
   if (!u) return "";
@@ -143,27 +227,33 @@ function renderIndex() {
       <span class="m mono muted">${esc(p.categories[0].toUpperCase())} · ${esc(p.year)}</span></button></li>`;
   }).join("");
 }
+function videoHtml(p) {
+  if (!p.video) return "";
+  if (/\.(mp4|webm)(\?|$)/i.test(p.video)) return `<div class="video"><video controls playsinline preload="metadata" poster="${esc(p.poster || "")}" src="${esc(p.video)}"></video></div>`;
+  const v = embedUrl(p.video);
+  return v ? `<div class="video"><iframe src="${v}" title="${esc(p.title)} video" allowfullscreen loading="lazy"></iframe></div>` : "";
+}
 function openProject(id) {
   const p = PORTFOLIO_PROJECTS.find((x) => x.id === id); if (!p) return;
-  const v = embedUrl(p.video), w = p.title.split(" ");
+  const w = p.title.split(" ");
   $("#lb-body").innerHTML = `
-    <div class="lb-hero">${photo(p.cover, p.title)}<div><p class="mono">${esc(p.categories.join(" / "))} · ${esc(p.year)} · ${esc(p.place)}</p>
+    <div class="lb-hero">${photo(p.cover, p.title, "", p.title)}<div><p class="mono">${esc(p.kind)} · ${esc(p.categories.join(" / "))} · ${esc(p.year)} · ${esc(p.place)}</p>
       <h2><b>${esc(w[0])}</b>${w.length > 1 ? " <i>" + esc(w.slice(1).join(" ")) + "</i>" : ""}</h2></div></div>
     <div class="lb-cols">
       <section><h4>The Brief / Context</h4><p>${esc(p.brief)}</p></section>
-      <section><h4>Strategic Approach</h4><p>${esc(p.approach)}</p></section>
+      <section><h4>Approach</h4><p>${esc(p.approach)}</p></section>
       <section class="wide"><h4>Execution &amp; Visuals</h4><p>${esc(p.execution)}</p>
-        ${p.images.length ? `<div class="gal">${p.images.map((s, i) => photo(s, `${p.title} visual ${i + 1}`)).join("")}</div>` : ""}
-        ${v ? `<div class="video"><iframe src="${v}" title="${esc(p.title)} video" allowfullscreen loading="lazy"></iframe></div>` : ""}
+        ${videoHtml(p)}
+        ${p.images.length ? `<div class="gal">${p.images.map((s, i) => photo(s, `${p.title} visual ${i + 1}`, "", `${p.short} visual ${i + 1}`)).join("")}</div>` : ""}
         ${p.github ? `<a class="btn primary" href="${esc(p.github)}" target="_blank" rel="noopener">View Live Project</a>` : ""}</section>
-      <section class="wide"><h4>Strategic Metrics</h4><div class="metrics">${p.metrics.map((m) => `<div><b>${esc(m.v)}</b><span class="mono muted">${esc(m.k)}</span></div>`).join("")}</div>
+      <section class="wide"><h4>At a glance</h4><div class="metrics">${p.facts.map((m) => `<div><b>${esc(m.v)}</b><span class="mono muted">${esc(m.k)}</span></div>`).join("")}</div>
         <div class="chips">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div></section>
     </div>`;
   root.classList.add("drawer-open"); $("#prev").classList.remove("on");
   $("#lb").showModal(); $("#lb").scrollTop = 0; history.replaceState(null, "", "#" + id);
 }
 function closeDrawer() { $("#lb").close(); }
-$("#lb").addEventListener("close", () => { root.classList.remove("drawer-open"); history.replaceState(null, "", location.pathname); });
+$("#lb").addEventListener("close", () => { $$("video", $("#lb")).forEach((v) => v.pause()); root.classList.remove("drawer-open"); history.replaceState(null, "", location.pathname); });
 
 /* ---- 3. Desk physics ---- */
 const items = []; let zTop = 10;
@@ -173,7 +263,7 @@ function buildDesk() {
     const e = document.createElement("div");
     e.className = "it " + ({ pass: "pass", still: "pol", stub: "stub", sticker: "stk" }[d.type]);
     e.dataset.cursor = "DRAG"; e.dataset.lock = ""; e.style.left = d.x + "%"; e.style.top = d.y + "%";
-    if (d.type === "pass") e.innerHTML = `<div class="holo"></div><p class="mono">FIA ELECTRIC MOBILITY RALLY</p><b>VVIP</b><i>Paddock Pass</i><p class="mono">ECOdolomitesGT · TRENTO</p>`;
+    if (d.type === "pass") e.innerHTML = `<div class="holo"></div><p class="mono">ECOdolomitesGT 2026</p><b>Staff</b><i>Competitor Relations</i><p class="mono">Primiero · 16–18 Oct</p>`;
     else if (d.type === "still") e.innerHTML = `${photo(d.src, d.cap)}<span class="mono">${esc(d.cap)}</span>`;
     else if (d.type === "stub") e.innerHTML = `<div><span class="mono">BOARDING PASS</span><b>Florence → EU</b></div><div class="mono">GATE<br>HIRE</div>`;
     else { e.innerHTML = `<span>${esc(d.text)}</span>`; e.dataset.c = d.c; }
@@ -225,17 +315,19 @@ $("#lab").addEventListener("pointermove", lensMove); $("#lab").addEventListener(
 
 /* ---- 6. Dock ---- */
 const POPS = {
-  jump: () => [["Top", "#top"], ["The Desk", "#desk-s"], ["Hook Lab", "#lab-s"], ["Index of Work", "#work"], ["Contact", "#contact"]].map(([t, h]) => `<a class="pb" href="${h}">${t}</a>`).join(""),
-  mail: () => `<button class="pb mag" data-copy="${MAILS.brand}" data-cursor="COPY EMAIL"><small class="mono">BRAND / CREATIVE PROJECTS</small>${MAILS.brand}</button>
-    <button class="pb mag" data-copy="${MAILS.jobs}" data-cursor="COPY EMAIL"><small class="mono">FULL-TIME EU ROLES</small>${MAILS.jobs}</button>
-    <div class="pr"><a class="pb" href="assets/Muskan_Haldankar_CV.pdf" download>Download CV</a><a class="pb" href="https://linkedin.com/in/muskanhaldankar" target="_blank" rel="noopener">LinkedIn</a><a class="pb" href="https://github.com/mwithablog7" target="_blank" rel="noopener">GitHub</a></div>`
+  jump: () => [["Top", "#top"], ["The Desk", "#desk-s"], ["Mood Boards", "#mood-s"], ["Hook Lab", "#lab-s"], ["Work", "#work"], ["Experience", "#exp-s"], ["Contact", "#contact"]].map(([t, h]) => `<a class="pb" href="${h}">${t}</a>`).join(""),
+  mail: () => `<button class="pb mag" data-copy="${MAILS.jobs}" data-cursor="COPY EMAIL"><small class="mono">ROLES &amp; RECRUITMENT</small>${MAILS.jobs}</button>
+    <button class="pb mag" data-copy="${MAILS.brand}" data-cursor="COPY EMAIL"><small class="mono">BRAND &amp; CREATIVE</small>${MAILS.brand}</button>
+    <div class="pr"><a class="pb" href="${ASSETS.cv}" download>Download CV</a><a class="pb" href="https://linkedin.com/in/muskanhaldankar" target="_blank" rel="noopener">LinkedIn</a><a class="pb" href="https://github.com/mwithablog7" target="_blank" rel="noopener">GitHub</a></div>`
 };
 function closePop() { $("#pop").classList.remove("on"); $$("[data-pop]").forEach((b) => b.setAttribute("aria-expanded", "false")); }
 
 /* ---- Clicks ---- */
 document.addEventListener("click", (e) => {
   const q = (s) => e.target.closest(s); let el;
-  if ((el = q(".row"))) openProject(el.dataset.id);
+  if ((el = q("[data-board]"))) { moodI = +el.dataset.board; renderMood(); }
+  else if ((el = q("[data-sw]"))) copyText(el.dataset.sw, "Copied " + el.dataset.sw);
+  else if ((el = q(".row"))) openProject(el.dataset.id);
   else if ((el = q("[data-lab]"))) { labI = +el.dataset.lab; renderLab(); }
   else if ((el = q("[data-atm]"))) { root.dataset.atm = el.dataset.atm; $$("[data-atm]").forEach((b) => b.setAttribute("aria-pressed", b === el)); }
   else if ((el = q("#tg-grid"))) el.setAttribute("aria-pressed", body.classList.toggle("showgrid"));
@@ -285,8 +377,26 @@ function tick() {
   stepDesk(); requestAnimationFrame(tick);
 }
 
+/* ---- Mood board studio + experience ---- */
+let moodI = 0;
+function copyText(a, msg) {
+  const ok = () => toast(msg);
+  (navigator.clipboard ? navigator.clipboard.writeText(a) : Promise.reject()).then(ok).catch(() => { const i = document.createElement("textarea"); i.value = a; body.append(i); i.select(); document.execCommand("copy"); i.remove(); ok(); });
+}
+function renderMood() {
+  const m = MOODS[moodI], imgs = ASSETS.boards[m.key], s = $("#mood-s");
+  s.style.setProperty("--b1", m.sw[0][0]); s.style.setProperty("--b2", m.sw[1][0]);
+  $("#moodtabs").innerHTML = MOODS.map((x, i) => `<button role="tab" data-board="${i}" aria-selected="${i === moodI}">${x.n} · ${esc(x.title)}</button>`).join("");
+  $("#mood").innerHTML = `<p class="mono mhead">${m.n} · ${esc(m.title.toUpperCase())} <span>${esc(m.sub)}</span></p>
+    <div class="mgrid n${imgs.length}">${imgs.map((src, i) => `<button class="mt" data-cursor="ART NOTE"><figure class="ph" data-path="${esc(m.title)} ${String(i + 1).padStart(2, "0")}"><img src="${esc(src)}" alt="${esc(m.title)} mood board image ${i + 1}" loading="lazy"></figure><span class="note">${esc(m.notes[i] || "")}</span></button>`).join("")}</div>
+    <div class="sws">${m.sw.map(([h, n]) => `<button class="sw" data-sw="${h}" data-cursor="COPY ${h}"><i style="background:${h}"></i><span>${esc(n)}</span><code class="mono">${h}</code></button>`).join("")}</div>`;
+}
+function renderExp() {
+  $("#exp").innerHTML = EXP.map((x) => `<li><span class="mono muted">${esc(x.when)}</span><span class="r">${esc(x.role)}</span><span class="o">${esc(x.org)}</span></li>`).join("");
+}
+
 /* ---- Boot ---- */
 if (fine) root.classList.add("cx");
 $("#yr").textContent = new Date().getFullYear();
-buildDesk(); renderLab(); renderIndex(); tick(); preload();
+buildDesk(); renderMood(); renderLab(); renderIndex(); renderExp(); tick(); preload();
 if (location.hash.length > 1 && PORTFOLIO_PROJECTS.some((p) => p.id === location.hash.slice(1))) setTimeout(() => openProject(location.hash.slice(1)), calm ? 0 : 3200);
